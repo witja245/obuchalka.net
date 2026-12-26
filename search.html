@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Поиск по статьям о Битрикс | Обучалка</title>
+    <meta name="description" content="Поиск по статьям о 1С-Битрикс и Битрикс24." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <script>try{var t=localStorage.getItem("obuchalka-theme");if(!t&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+</head>
+<body data-page="blog">
+<div id="app-header"></div>
+
+<main>
+    <section class="page-hero">
+        <div class="page-hero__bg"></div>
+        <div class="container">
+            <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="index.html">Главная</a><span class="sep">/</span><span>Поиск</span></nav>
+            <h1>Поиск по <span class="accent-em">статьям</span></h1>
+            <p class="page-hero__lead">Ищите материалы о 1С-Битрикс и Битрикс24: разработка, автоматизация, интеграции.</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <form class="search-bar" action="search.html" method="get">
+                <input id="search-input" name="q" type="search" placeholder="Например, D7 ORM, роботы, события" autocomplete="off" />
+                <button class="btn btn--primary" type="submit">Найти</button>
+            </form>
+
+            <p class="search-result-count">Найдено: <strong id="search-count">0</strong> результатов</p>
+
+            <div id="search-results" class="grid grid--2">
+                <article class="card blog-card" data-search="d7 orm datamanager данные битрикс элементы">
+                    <div class="blog-card__body">
+                        <div class="blog-card__meta">D7 ORM <span class="dot"></span> 12 мин</div>
+                        <h3 class="blog-card__title"><a href="article.html">D7 ORM: работа с данными в современном Битрикс</a></h3>
+                        <p class="blog-card__excerpt">Как перейти с устаревших SQL-запросов на DataManager и почему это важно для поддерживаемости кода.</p>
+                    </div>
+                </article>
+                <article class="card blog-card" data-search="datamanager orm связи сущности битрикс">
+                    <div class="blog-card__body">
+                        <div class="blog-card__meta">D7 ORM <span class="dot"></span> 10 мин</div>
+                        <h3 class="blog-card__title"><a href="article.html">DataManager: связи между сущностями</a></h3>
+                        <p class="blog-card__excerpt">Разбираем связи таблиц в ORM Битрикс: как подтягивать связанные данные одним запросом.</p>
+                    </div>
+                </article>
+                <article class="card blog-card" data-search="orm пакетная запись битрикс данные">
+                    <div class="blog-card__body">
+                        <div class="blog-card__meta">D7 ORM <span class="dot"></span> 8 мин</div>
+                        <h3 class="blog-card__title"><a href="article.html">Пакетная запись через ORM</a></h3>
+                        <p class="blog-card__excerpt">Как быстро записать и обновить множество элементов без циклов и лишних запросов.</p>
+                    </div>
+                </article>
+                <article class="card blog-card" data-search="роботы бизнес-процессы автоматизация битрикс24">
+                    <div class="blog-card__body">
+                        <div class="blog-card__meta">Битрикс24 <span class="dot"></span> 9 мин</div>
+                        <h3 class="blog-card__title"><a href="article.html">Роботы и бизнес-процессы: автоматизация без кода</a></h3>
+                        <p class="blog-card__excerpt">Как собрать автообработку заявок и напоминания, не прибегая к сложной разработке.</p>
+                    </div>
+                </article>
+                <article class="card blog-card" data-search="события ядро битрикс хуки">
+                    <div class="blog-card__body">
+                        <div class="blog-card__meta">1С-Битрикс <span class="dot"></span> 15 мин</div>
+                        <h3 class="blog-card__title"><a href="article.html">События ядра: как корректно встраиваться в логику</a></h3>
+                        <p class="blog-card__excerpt">Где подписываться на события, как не сломать обновления и что делать с кешем.</p>
+                    </div>
+                </article>
+                <article class="card blog-card" data-search="безопасность csrf xss права битрикс">
+                    <div class="blog-card__body">
+                        <div class="blog-card__meta">Безопасность <span class="dot"></span> 13 мин</div>
+                        <h3 class="blog-card__title"><a href="article.html">Безопасность в Битрикс: права, CSRF и XSS</a></h3>
+                        <p class="blog-card__excerpt">Проверяем права доступа, защищаем формы от CSRF и экранируем вывод — по стандартам платформы.</p>
+                    </div>
+                </article>
+                <article class="card blog-card" data-search="rest api вебхуки интеграция битрикс24">
+                    <div class="blog-card__body">
+                        <div class="blog-card__meta">Интеграции <span class="dot"></span> 11 мин</div>
+                        <h3 class="blog-card__title"><a href="article.html">REST API Битрикс24: вебхуки и интеграции</a></h3>
+                        <p class="blog-card__excerpt">Принимаем заявки с сайта и отправляем данные в 1С через REST API и вебхуки.</p>
+                    </div>
+                </article>
+                <article class="card blog-card" data-search="кеширование композит производительность битрикс">
+                    <div class="blog-card__body">
+                        <div class="blog-card__meta">PHP <span class="dot"></span> 8 мин</div>
+                        <h3 class="blog-card__title"><a href="article.html">Кеширование в Битрикс: от компонентов до композита</a></h3>
+                        <p class="blog-card__excerpt">Как правильно кешировать, от чего зависит сброс и почему композит ускоряет сайт.</p>
+                    </div>
+                </article>
+            </div>
+
+            <div id="search-empty" class="search-empty" style="display:none;">
+                <p>По вашему запросу ничего не найдено. Попробуйте другое слово — например, «D7 ORM», «роботы» или «события».</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<div id="app-footer"></div>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

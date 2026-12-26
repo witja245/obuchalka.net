@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>D7 ORM: работа с данными в современном Битрикс | Обучалка</title>
+    <meta name="description" content="Разбираем D7 ORM в 1С-Битрикс: DataManager, query(), фильтры, связи и пакетная запись. Примеры кода." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <script>try{var t=localStorage.getItem("obuchalka-theme");if(!t&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+</head>
+<body data-page="blog">
+<div id="app-header"></div>
+
+<main>
+    <section class="article-head">
+        <div class="container">
+            <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="index.html">Главная</a><span class="sep">/</span><a href="blog.html">Блог</a><span class="sep">/</span><span>D7 ORM</span></nav>
+            <div class="article-head__meta"><span class="tag">D7 ORM</span><span class="tag">1С-Битрикс</span><span>12 мин чтения</span><span class="dot"></span><span>25 дек 2026</span></div>
+            <h1>D7 ORM: работа с данными в современном Битрикс</h1>
+            <p class="article-head__lead">Разбираю, как перейти с устаревших SQL-запросов на DataManager и почему это делает код чище, безопаснее и проще в поддержке.</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="article-layout">
+            <article class="article-body">
+                <p>D7 ORM — это объектно-реляционный слой, который появился в Битрикс вместе с ядром D7. Вместо ручного написания SQL вы работаете с сущностями через классы <code>DataManager</code>. Это даёт безопасность, удобный API и поддержку со стороны платформы.</p>
+
+                <h2 id="why">Почему не чистый SQL</h2>
+                <p>Прямые запросы через <code>$DB->Query()</code> работают, но у них есть проблемы: ручная экранировка, риск SQL-инъекций, отсутствие единого интерфейса и сложности при обновлениях ядра.</p>
+                <blockquote>Главное преимущество ORM — вы описываете «что хотите получить», а платформа сама строит безопасный запрос с учётом фильтров и связей.</blockquote>
+
+                <h2 id="simple">Простой запрос</h2>
+                <p>Базовый пример — выборка элементов инфоблока через <code>query()</code>:</p>
+                <pre data-lang="PHP"><code>use Bitrix\Iblock\ElementTable;
+
+// Выборка активных элементов инфоблока
+$rows = ElementTable::query()
+    ->setSelect(['ID', 'NAME', 'CODE'])
+    ->setFilter(['IBLOCK_ID' => $iblockId, 'ACTIVE' => 'Y'])
+    ->setOrder(['SORT' => 'ASC', 'ID' => 'DESC'])
+    ->setLimit(20)
+    ->fetchAll();</code></pre>
+
+                <h2 id="filters">Фильтры и связи</h2>
+                <p>Фильтры поддерживают операторы сравнения и логические конструкции, а связи позволяют подтягивать связанные данные одним запросом:</p>
+                <pre data-lang="PHP"><code>use Bitrix\Iblock\ElementTable;
+
+$rows = ElementTable::query()
+    ->setSelect(['ID', 'NAME', 'SECTION.NAME'])
+    ->setFilter(['>=DATE_CREATE' => new \Bitrix\Main\Type\DateTime('-30 days')])
+    ->fetchAll();</code></pre>
+
+                <h2 id="write">Запись и обновление</h2>
+                <p>Для записи используйте <code>add()</code> и <code>update()</code> — платформа сама приведёт типы и провалидирует поля:</p>
+                <pre data-lang="PHP"><code>use Bitrix\Iblock\ElementTable;
+
+$result = ElementTable::add([
+    'IBLOCK_ID' => $iblockId,
+    'NAME'      => 'Новая запись',
+    'ACTIVE'    => 'Y',
+]);
+
+if ($result->isSuccess()) {
+    $id = $result->getId();
+}</code></pre>
+
+                <h2 id="summary">Итог</h2>
+                <p>Переход на D7 ORM — это не мода, а способ писать код, который проще читать, безопаснее поддерживать и который корректно живёт при обновлениях ядра Битрикс.</p>
+            </article>
+
+            <aside class="toc" aria-label="Содержание статьи">
+                <h2 class="toc__title">В этой статье</h2>
+                <ol class="toc__list">
+                    <li><a href="#why">Почему не чистый SQL</a></li>
+                    <li><a href="#simple">Простой запрос</a></li>
+                    <li><a href="#filters">Фильтры и связи</a></li>
+                    <li><a href="#write">Запись и обновление</a></li>
+                    <li><a href="#summary">Итог</a></li>
+                </ol>
+                <div class="toc__cta"><p>Нужна доработка на 1С-Битрикс или Битрикс24?</p><a href="contacts.html">Обсудить задачу →</a></div>
+            </aside>
+        </div>
+
+        <!-- Комментарии -->
+        <section class="comments">
+            <div class="comments__head">
+                <h2 class="comments__title">Комментарии</h2>
+                <span class="comments__count" id="comment-count">2</span>
+            </div>
+
+            <div class="comment-list" id="comment-list">
+                <div class="comment">
+                    <div class="comment__avatar">И</div>
+                    <div class="comment__body">
+                        <div class="comment__head"><span class="comment__author">Иван Петров</span><span class="comment__time">вчера, 18:40</span></div>
+                        <div class="comment__text">Отличный разбор! Как раз переходил с <code>CIBlockElement::GetList</code> на ORM. Подскажите, кастомные свойства инфоблока тоже подтягиваются через <code>setSelect()</code>?</div>
+                        <div class="comment__actions">
+                            <button class="comment__action comment__like" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg><span>3</span></button>
+                            <button class="comment__action comment__reply" type="button">Ответить</button>
+                        </div>
+                    </div>
+                    <div class="comment__replies">
+                        <div class="comment comment--reply">
+                            <div class="comment__avatar comment__avatar--author">В</div>
+                            <div class="comment__body">
+                                <div class="comment__head"><span class="comment__author">Виктор</span><span class="comment__badge">Автор</span><span class="comment__time">сегодня, 10:02</span></div>
+                                <div class="comment__text">Да, кастомные свойства подтягиваются через <code>setSelect()</code> — они лежат в полях <code>PROPERTY_*</code>. Подготовлю отдельную статью с примером.</div>
+                                <div class="comment__actions">
+                                    <button class="comment__action comment__like" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg><span>2</span></button>
+                                    <button class="comment__action comment__reply" type="button">Ответить</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="comment">
+                    <div class="comment__avatar">М</div>
+                    <div class="comment__body">
+                        <div class="comment__head"><span class="comment__author">Мария Смирнова</span><span class="comment__time">сегодня, 09:15</span></div>
+                        <div class="comment__text">Спасибо, очень помогло. Было бы круто ещё статью про кеширование запросов в ORM.</div>
+                        <div class="comment__actions">
+                            <button class="comment__action comment__like" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg><span>1</span></button>
+                            <button class="comment__action comment__reply" type="button">Ответить</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <form class="comment-form" id="comment-form" action="#" method="post">
+                <h3 class="comment-form__title">Оставить комментарий</h3>
+                <p class="comment-form__hint">Обсудим? Пишите по делу — про D7 ORM и Битрикс.</p>
+                <div class="field">
+                    <label for="c-name">Имя</label>
+                    <input id="c-name" name="name" type="text" placeholder="Как вас зовут" />
+                </div>
+                <div class="field">
+                    <label for="c-text">Комментарий</label>
+                    <textarea id="c-text" name="text" placeholder="Ваш комментарий..." required></textarea>
+                </div>
+                <button class="btn btn--primary" type="submit">Отправить</button>
+                <p class="comment-form__msg" id="comment-msg" aria-live="polite"></p>
+            </form>
+        </section>
+    </div>
+
+    <section class="section section--tight section--alt">
+        <div class="container">
+            <div class="section-head">
+                <h2 class="section-title" style="font-size: 30px;">Читайте также</h2>
+            </div>
+            <div class="grid grid--3">
+                <article class="card blog-card reveal">
+                    <div class="blog-card__body">
+                        <div class="blog-card__meta">Битрикс24 <span class="dot"></span> 9 мин</div>
+                        <h3 class="blog-card__title"><a href="article.html">Роботы и бизнес-процессы: автоматизация без кода</a></h3>
+                        <a class="blog-card__more" href="article.html">Читать <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                    </div>
+                </article>
+                <article class="card blog-card reveal">
+                    <div class="blog-card__body">
+                        <div class="blog-card__meta">1С-Битрикс <span class="dot"></span> 15 мин</div>
+                        <h3 class="blog-card__title"><a href="article.html">События ядра: как корректно встраиваться в логику</a></h3>
+                        <a class="blog-card__more" href="article.html">Читать <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                    </div>
+                </article>
+                <article class="card blog-card reveal">
+                    <div class="blog-card__body">
+                        <div class="blog-card__meta">Безопасность <span class="dot"></span> 13 мин</div>
+                        <h3 class="blog-card__title"><a href="article.html">Безопасность в Битрикс: права, CSRF и XSS</a></h3>
+                        <a class="blog-card__more" href="article.html">Читать <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+</main>
+
+<div id="app-footer"></div>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

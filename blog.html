@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Блог о 1С-Битрикс и Битрикс24 | Обучалка</title>
+    <meta name="description" content="Статьи о разработке на 1С-Битрикс и Битрикс24: D7 ORM, события, роботы, бизнес-процессы, интеграции." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <script>try{var t=localStorage.getItem("obuchalka-theme");if(!t&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+</head>
+<body data-page="blog">
+<div id="app-header"></div>
+
+<main>
+    <section class="page-hero">
+        <div class="page-hero__bg"></div>
+        <div class="container">
+            <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="index.html">Главная</a><span class="sep">/</span><span>Блог</span></nav>
+            <h1>Блог о <span class="accent-em">Битрикс</span></h1>
+            <p class="page-hero__lead">Статьи только о платформе 1С-Битрикс и Битрикс24: разработка, автоматизация, интеграции и практика.</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="tags" style="margin-bottom: 36px;">
+                <a class="tag" href="#" style="background: var(--accent); color: #fff; border-color: var(--accent);">Все</a>
+                <a class="tag" href="#">Битрикс24</a>
+                <a class="tag" href="#">1С-Битрикс</a>
+                <a class="tag" href="#">D7 ORM</a>
+                <a class="tag" href="#">Интеграции</a>
+                <a class="tag" href="#">Роботы</a>
+                <a class="tag" href="#">Безопасность</a>
+                <a class="tag" href="#">PHP</a>
+            </div>
+
+            <div class="grid grid--3">
+                <article class="card blog-card reveal">
+                    <div class="blog-card__media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/></svg></div>
+                    <div class="blog-card__body">
+                        <div class="blog-card__meta">D7 ORM <span class="dot"></span> 12 мин</div>
+                        <h3 class="blog-card__title"><a href="article.html">D7 ORM: работа с данными в современном Битрикс</a></h3>
+                        <p class="blog-card__excerpt">Как перейти с устаревших SQL-запросов на DataManager и почему это важно для поддерживаемости кода.</p>
+                        <a class="blog-card__more" href="article.html">Читать <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                    </div>
+                </article>
+                <article class="card blog-card reveal">
+                    <div class="blog-card__media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
+                    <div class="blog-card__body">
+                        <div class="blog-card__meta">Битрикс24 <span class="dot"></span> 9 мин</div>
+                        <h3 class="blog-card__title"><a href="article.html">Роботы и бизнес-процессы: автоматизация без кода</a></h3>
+                        <p class="blog-card__excerpt">Как собрать автообработку заявок и напоминания, не прибегая к сложной разработке.</p>
+                        <a class="blog-card__more" href="article.html">Читать <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                    </div>
+                </article>
+                <article class="card blog-card reveal">
+                    <div class="blog-card__media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v12M17 10v12M3 8h18M2 8l1-5h18l1 5M12 8V4"/><path d="M7 4h10"/></svg></div>
+                    <div class="blog-card__body">
+                        <div class="blog-card__meta">1С-Битрикс <span class="dot"></span> 15 мин</div>
+                        <h3 class="blog-card__title"><a href="article.html">События ядра: как корректно встраиваться в логику</a></h3>
+                        <p class="blog-card__excerpt">Где подписываться на события, как не сломать обновления и что делать с кешем.</p>
+                        <a class="blog-card__more" href="article.html">Читать <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                    </div>
+                </article>
+                <article class="card blog-card reveal">
+                    <div class="blog-card__media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h6m-6 0v18m6-18h4a2 2 0 0 1 2 2v4m0 0v4a2 2 0 0 1-2 2h-4m0 0v4m0-4h-6M3 15v4a2 2 0 0 0 2 2h4"/></svg></div>
+                    <div class="blog-card__body">
+                        <div class="blog-card__meta">Интеграции <span class="dot"></span> 11 мин</div>
+                        <h3 class="blog-card__title"><a href="article.html">REST API Битрикс24: вебхуки и интеграции</a></h3>
+                        <p class="blog-card__excerpt">Принимаем заявки с сайта и отправляем данные в 1С через REST API и вебхуки.</p>
+                        <a class="blog-card__more" href="article.html">Читать <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                    </div>
+                </article>
+                <article class="card blog-card reveal">
+                    <div class="blog-card__media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v6c0 5 4 8.5 9 10 5-1.5 9-5 9-10V7l-9-5Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+                    <div class="blog-card__body">
+                        <div class="blog-card__meta">Безопасность <span class="dot"></span> 13 мин</div>
+                        <h3 class="blog-card__title"><a href="article.html">Безопасность в Битрикс: права, CSRF и XSS</a></h3>
+                        <p class="blog-card__excerpt">Проверяем права доступа, защищаем формы от CSRF и экранируем вывод — по стандартам платформы.</p>
+                        <a class="blog-card__more" href="article.html">Читать <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                    </div>
+                </article>
+                <article class="card blog-card reveal">
+                    <div class="blog-card__media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9"/><path d="M12 7v5l3 2"/></svg></div>
+                    <div class="blog-card__body">
+                        <div class="blog-card__meta">PHP <span class="dot"></span> 8 мин</div>
+                        <h3 class="blog-card__title"><a href="article.html">Кеширование в Битрикс: от компонентов до композита</a></h3>
+                        <p class="blog-card__excerpt">Как правильно кешировать, от чего зависит сброс и почему композит ускоряет сайт.</p>
+                        <a class="blog-card__more" href="article.html">Читать <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                    </div>
+                </article>
+            </div>
+
+            <nav class="section-foot" aria-label="Пагинация">
+                <div class="tags" style="justify-content:center;">
+                    <a class="tag" href="#" style="background: var(--accent); color: #fff; border-color: var(--accent);">1</a>
+                    <a class="tag" href="#">2</a>
+                    <a class="tag" href="#">3</a>
+                    <a class="tag" href="#">→</a>
+                </div>
+            </nav>
+        </div>
+    </section>
+</main>
+
+<div id="app-footer"></div>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
