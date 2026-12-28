@@ -1,5 +1,12 @@
 <?
 if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
+
+// ID инфоблока услуг
+$servicesIblockId = 0;
+if (CModule::IncludeModule('iblock')) {
+    $res = CIBlock::GetList([], ['TYPE' => 'Content', 'CODE' => 'services'])->Fetch();
+    $servicesIblockId = $res ? (int)$res['ID'] : 0;
+}
 ?>
 <section class="page-hero">
     <div class="page-hero__bg"></div>
@@ -10,20 +17,34 @@ if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
     </div>
 </section>
 
+<?php if ($servicesIblockId > 0): ?>
 <section class="section" id="bitrix24">
     <div class="container">
         <div class="section-head">
             <span class="kicker">Битрикс24</span>
             <h2 class="section-title">Доработка <span class="accent-em">Битрикс24</span></h2>
         </div>
-        <div class="grid grid--3">
-            <div class="card card--num"><span class="num">01</span><h3>Роботы и бизнес-процессы</h3><p>Автоматизация воронок, напоминания, автоответы и маршруты согласования без участия менеджеров.</p></div>
-            <div class="card card--num"><span class="num">02</span><h3>REST API и вебхуки</h3><p>Интеграция внешних систем: приём заявок с сайта, отправка данных в 1С, связь с Telegram и мессенджерами.</p></div>
-            <div class="card card--num"><span class="num">03</span><h3>Приложения Битрикс24</h3><p>Собственные приложения для маркетплейса или внутренние виджеты, расширяющие типовой функционал.</p></div>
-            <div class="card card--num"><span class="num">04</span><h3>Интеграция с 1С</h3><p>Двусторонний обмен: товары, заказы, клиенты и статусы — без ручного переноса данных.</p></div>
-            <div class="card card--num"><span class="num">05</span><h3>Телефония и мессенджеры</h3><p>Подключение телефонии, автозвонки, уведомления и обработка обращений из Telegram и WhatsApp.</p></div>
-            <div class="card card--num"><span class="num">06</span><h3>Отчёты и аналитика</h3><p>Отчёты и дашборды, чтобы руководитель видел картину продаж в реальном времени.</p></div>
-        </div>
+        <?$GLOBALS['obuchalkaServicesFilterB24'] = ['PROPERTY_CATEGORY' => 'bitrix24'];?>
+        <?$APPLICATION->IncludeComponent(
+            "bitrix:news.list",
+            "service_cards",
+            array(
+                "IBLOCK_TYPE" => "Content",
+                "IBLOCK_ID" => $servicesIblockId,
+                "NEWS_COUNT" => "50",
+                "SORT_BY1" => "SORT",
+                "SORT_ORDER1" => "ASC",
+                "FILTER_NAME" => "obuchalkaServicesFilterB24",
+                "FIELD_CODE" => array("NAME", "PREVIEW_TEXT"),
+                "PROPERTY_CODE" => array(),
+                "CACHE_TYPE" => "A",
+                "CACHE_TIME" => "36000000",
+                "SET_TITLE" => "N",
+                "DISPLAY_PREVIEW_TEXT" => "Y",
+                "COMPONENT_TEMPLATE" => "service_cards",
+            ),
+            false
+        );?>
     </div>
 </section>
 
@@ -33,16 +54,30 @@ if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
             <span class="kicker">1С-Битрикс</span>
             <h2 class="section-title">Доработка <span class="accent-em">1С-Битрикс</span></h2>
         </div>
-        <div class="grid grid--3">
-            <div class="card card--num"><span class="num">01</span><h3>Компоненты</h3><p>Собственные компоненты и доработка типовых: вывод данных, кеширование, настройки.</p></div>
-            <div class="card card--num"><span class="num">02</span><h3>Модули</h3><p>Разработка модулей под задачи бизнеса с админ-интерфейсом, событиями и агентами.</p></div>
-            <div class="card card--num"><span class="num">03</span><h3>Каталог и корзина</h3><p>Доработка торгового каталога: свойства, фильтры, оформление заказа, скидки.</p></div>
-            <div class="card card--num"><span class="num">04</span><h3>Интеграции</h3><p>Обмен с 1С, платёжными системами, службами доставки и внешними сервисами.</p></div>
-            <div class="card card--num"><span class="num">05</span><h3>Оптимизация</h3><p>Ускорение загрузки, настройка кеширования и композитного кеша, работа с базой.</p></div>
-            <div class="card card--num"><span class="num">06</span><h3>Техподдержка</h3><p>Обновления ядра, исправление ошибок и развитие функционала по мере роста проекта.</p></div>
-        </div>
+        <?$GLOBALS['obuchalkaServicesFilterBitrix'] = ['PROPERTY_CATEGORY' => 'bitrix'];?>
+        <?$APPLICATION->IncludeComponent(
+            "bitrix:news.list",
+            "service_cards",
+            array(
+                "IBLOCK_TYPE" => "Content",
+                "IBLOCK_ID" => $servicesIblockId,
+                "NEWS_COUNT" => "50",
+                "SORT_BY1" => "SORT",
+                "SORT_ORDER1" => "ASC",
+                "FILTER_NAME" => "obuchalkaServicesFilterBitrix",
+                "FIELD_CODE" => array("NAME", "PREVIEW_TEXT"),
+                "PROPERTY_CODE" => array(),
+                "CACHE_TYPE" => "A",
+                "CACHE_TIME" => "36000000",
+                "SET_TITLE" => "N",
+                "DISPLAY_PREVIEW_TEXT" => "Y",
+                "COMPONENT_TEMPLATE" => "service_cards",
+            ),
+            false
+        );?>
     </div>
 </section>
+<?php endif; ?>
 
 <section class="section">
     <div class="container">
