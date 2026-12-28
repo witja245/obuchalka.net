@@ -1,0 +1,10 @@
+.card-body .title
+{
+	height: 55px;
+}
+.card-body .descriptions
+{
+	height: 182px !important;
+	/*overflow: hidden;*/
+}
+
