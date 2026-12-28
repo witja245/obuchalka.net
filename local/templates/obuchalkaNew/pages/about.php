@@ -13,7 +13,7 @@ if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
                 <p class="author-bio">Больше десяти лет дорабатываю платформу под реальные задачи бизнеса: модули, интеграции с 1С и мессенджерами, автоматизация заявок и CRM. Делюсь опытом в статьях — только о Битрикс.</p>
                 <div class="author-cta">
                     <a class="btn btn--primary btn--lg" href="/contacts/">Обсудить задачу</a>
-                    <a class="btn btn--ghost btn--lg" href="/articles/bitriks/">Читать блог</a>
+                    <a class="btn btn--ghost btn--lg" href="/blog/">Читать блог</a>
                 </div>
             </div>
             <div class="author-avatar" aria-hidden="true">В<span class="author-avatar__status">Открыт к проектам</span></div>

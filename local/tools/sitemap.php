@@ -4,8 +4,8 @@
  * (.htaccess: RewriteRule ^sitemap\.xml$ /local/tools/sitemap.php)
  *
  * Берёт активные разделы и статьи инфоблока статей, URL строит по шаблонам компонента:
- *   раздел — /articles/#SECTION_CODE_PATH#/
- *   статья — /articles/#SECTION_CODE#/#ELEMENT_CODE#/
+ *   раздел — /blog/#SECTION_CODE_PATH#/
+ *   статья — /blog/#SECTION_CODE#/#ELEMENT_CODE#/
  * Результат кешируется на 1 час.
  */
 define("NO_KEEP_STATISTIC", true);
@@ -20,7 +20,7 @@ use Bitrix\Main\Loader;
 
 $siteUrl = 'https://obuchalka.net';
 $iblockId = 10;
-$folder = '/articles/';
+$folder = '/blog/';
 
 $cache = new CPHPCache();
 $cacheTime = 3600;

@@ -18,7 +18,7 @@ use Bitrix\Main\Page\Asset;
                 <div class="footer__title">Навигация</div>
                 <nav class="footer__nav" aria-label="Навигация">
                     <a href="/services/">Услуги</a>
-                    <a href="/articles/bitriks/">Блог</a>
+                    <a href="/blog/">Блог</a>
                     <a href="/about/">Об авторе</a>
                     <a href="/contacts/">Контакты</a>
                 </nav>
@@ -26,7 +26,7 @@ use Bitrix\Main\Page\Asset;
             <div>
                 <div class="footer__title">Блог</div>
                 <nav class="footer__nav" aria-label="Блог">
-                    <a href="/articles/bitriks/">Все материалы</a>
+                    <a href="/blog/">Все материалы</a>
                     <a href="/search/">Поиск</a>
                 </nav>
             </div>

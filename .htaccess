@@ -32,6 +32,10 @@ ErrorDocument 404 /404.php
   RewriteCond %{THE_REQUEST} \s/((?:[^\s?]*/)?)index\.php[\s?] [NC]
   RewriteRule ^ /%1 [R=301,L]
 
+  # Старые адреса блога /articles/* -> /blog/* (переезд ЧПУ)
+  RewriteRule ^articles/?$ /blog/ [R=301,L]
+  RewriteRule ^articles/(.*)$ /blog/$1 [R=301,L]
+
   # Динамическая карта сайта (генерируется из инфоблока статей)
   RewriteRule ^sitemap\.xml$ /local/tools/sitemap.php [L]
 

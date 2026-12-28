@@ -61,7 +61,7 @@ function cleanupFindReferences() {
     $references = [];
     $root = $_SERVER['DOCUMENT_ROOT'];
     $paths = [$root . '/local'];
-    foreach (['about', 'articles', 'services', 'contacts', 'search', 'threads', 'personal', 'auth'] as $directory) {
+    foreach (['about', 'blog', 'services', 'contacts', 'search', 'threads', 'personal', 'auth'] as $directory) {
         if (is_dir($root . '/' . $directory)) $paths[] = $root . '/' . $directory;
     }
     $paths[] = $root . '/index.php';

@@ -14,7 +14,7 @@ $this->setFrameMode(true);
 ?>
 <div class="article-head">
     <div class="container">
-        <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span class="sep">/</span><a href="/articles/bitriks/">Блог</a><span class="sep">/</span><span><?= $arResult["NAME"] ?></span></nav>
+        <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span class="sep">/</span><a href="/blog/">Блог</a><span class="sep">/</span><span><?= $arResult["NAME"] ?></span></nav>
         <div class="article-head__meta">
             <?php if (!empty($arResult["DISPLAY_ACTIVE_FROM"])): ?><span><?= $arResult["DISPLAY_ACTIVE_FROM"] ?></span><?php endif; ?>
             <?php if (!empty($arResult["TAGS"])): ?><span class="dot"></span><span><?= $arResult["TAGS"] ?></span><?php endif; ?>
@@ -24,7 +24,17 @@ $this->setFrameMode(true);
     </div>
 </div>
 <div class="container">
-    <article class="article-body">
-        <?= $arResult["DETAIL_TEXT"] ?>
-    </article>
+    <div class="article-layout">
+        <article class="article-body">
+            <?= $arResult["DETAIL_TEXT"] ?>
+        </article>
+        <aside class="toc" aria-label="Содержание статьи">
+            <h2 class="toc__title">В этой статье</h2>
+            <ol class="toc__list"></ol>
+            <div class="toc__cta">
+                <p>Нужна доработка на 1С-Битрикс или Битрикс24?</p>
+                <a href="/contacts/">Обсудить задачу →</a>
+            </div>
+        </aside>
+    </div>
 </div>

@@ -73,18 +73,16 @@ $ElementID = $APPLICATION->IncludeComponent(
 );
 ?>
 <? if ($arParams["USE_REVIEW"] == "Y" && IsModuleInstalled("forum") && $ElementID): ?>
-<section class="section section--tight section--alt">
-    <div class="container">
-        <?php
-        $APPLICATION->IncludeComponent(
-            "obuchalka:comments",
-            "",
-            Array(
-                "ELEMENT_ID" => $ElementID,
-            ),
-            false
-        );
-        ?>
-    </div>
-</section>
+<div class="container">
+    <?php
+    $APPLICATION->IncludeComponent(
+        "obuchalka:comments",
+        "",
+        Array(
+            "ELEMENT_ID" => $ElementID,
+        ),
+        false
+    );
+    ?>
+</div>
 <? endif; ?>

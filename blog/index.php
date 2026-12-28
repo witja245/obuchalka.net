@@ -5,7 +5,7 @@ $APPLICATION->SetTitle("Уроки и статьи");
 // SEO-мета задаём ТОЛЬКО корневой странице списка. Page-свойства title/description
 // у Битрикса имеют приоритет над title статей и наследуются на все детальные
 // страницы — если задавать их здесь безусловно, у статей появится чужой заголовок.
-if ($APPLICATION->GetCurPage() === '/articles/') {
+if ($APPLICATION->GetCurPage() === '/blog/') {
     $APPLICATION->SetPageProperty("title", "Статьи о 1С-Битрикс и Битрикс24 | obuchalka.net");
     $APPLICATION->SetPageProperty("description", "Практические статьи только о 1С-Битрикс и Битрикс24: CRM, API, D7, события, модули и производительность.");
 }
@@ -140,7 +140,7 @@ if ($APPLICATION->GetCurPage() === '/articles/') {
 		"PAGER_TEMPLATE" => "obuchalka_pagenavigation",
 		"PAGER_TITLE" => "Статьи",
 		"PREVIEW_TRUNCATE_LEN" => "",
-		"SEF_FOLDER" => "/articles/",
+		"SEF_FOLDER" => "/blog/",
 		"SEF_MODE" => "Y",
 		"SET_LAST_MODIFIED" => "N",
 		"SET_STATUS_404" => "Y",
