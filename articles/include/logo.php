@@ -1,0 +1,1 @@
+<img width="100" alt="Obuchalka.net" src="/upload/medialibrary/cf8/cf84eeeef18235ec5aaba6b731826d35.jpg" height="100" title="Obuchalka.net">

@@ -1,0 +1,6 @@
+<?
+$sSectionName = "Правообладателям";
+$arDirProperties = Array(
+
+);
+?>
