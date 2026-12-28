@@ -1,5 +1,9 @@
 <?
 if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
+
+$statsIblockId = function_exists('obuchalka_get_iblock_id') ? obuchalka_get_iblock_id('Content', 'stats') : 0;
+$factsIblockId = function_exists('obuchalka_get_iblock_id') ? obuchalka_get_iblock_id('Content', 'facts') : 0;
+$certsIblockId = function_exists('obuchalka_get_iblock_id') ? obuchalka_get_iblock_id('Content', 'certs') : 0;
 ?>
 <section class="author-hero">
     <div class="author-hero__bg"></div>
@@ -23,11 +27,20 @@ if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
 
 <section class="section section--tight">
     <div class="container">
+        <?php if ($statsIblockId > 0): ?>
+        <?$APPLICATION->IncludeComponent(
+            "obuchalka:content_list",
+            "stats",
+            array("IBLOCK_ID" => $statsIblockId, "SORT_BY1" => "SORT", "SORT_ORDER1" => "ASC"),
+            false
+        );?>
+        <?php else: ?>
         <div class="stats">
             <div class="stat"><div class="stat__num">10<span>+</span></div><div class="stat__label">лет в разработке</div></div>
             <div class="stat"><div class="stat__num">100<span>+</span></div><div class="stat__label">доработанных проектов</div></div>
             <div class="stat"><div class="stat__num">300<span>+</span></div><div class="stat__label">статей о платформе</div></div>
         </div>
+        <?php endif; ?>
     </div>
 </section>
 
@@ -42,6 +55,14 @@ if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
             </div>
             <div class="card" style="padding: 28px;">
                 <h3 style="font-size: 18px; margin-bottom: 16px;">Как я работаю</h3>
+                <?php if ($factsIblockId > 0): ?>
+                <?$APPLICATION->IncludeComponent(
+                    "obuchalka:content_list",
+                    "facts",
+                    array("IBLOCK_ID" => $factsIblockId, "SORT_BY1" => "SORT", "SORT_ORDER1" => "ASC"),
+                    false
+                );?>
+                <?php else: ?>
                 <ul class="facts-list">
                     <li>Пишу по стандартам платформы: D7 ORM, а не устаревший SQL</li>
                     <li>Учитываю версию ядра и совместимость с обновлениями</li>
@@ -49,6 +70,7 @@ if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
                     <li>Передаю документацию и комментарии в коде</li>
                     <li>Фиксирую сроки и стоимость до старта работ</li>
                 </ul>
+                <?php endif; ?>
             </div>
         </div>
     </div>
@@ -60,6 +82,14 @@ if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
             <span class="kicker">Сертификаты</span>
             <h2 class="section-title">Подтверждённая квалификация</h2>
         </div>
+        <?php if ($certsIblockId > 0): ?>
+        <?$APPLICATION->IncludeComponent(
+            "obuchalka:content_list",
+            "certs",
+            array("IBLOCK_ID" => $certsIblockId, "SORT_BY1" => "SORT", "SORT_ORDER1" => "ASC"),
+            false
+        );?>
+        <?php else: ?>
         <div class="grid grid--2">
             <div class="cert-card">
                 <button class="cert-card__media" type="button" data-lightbox-open data-full="<?= SITE_TEMPLATE_PATH ?>/assets/img/cert-bitrix.png" data-pdf="<?= SITE_TEMPLATE_PATH ?>/assets/files/razrabotchik-bitrix-framework.pdf" data-title="Разработчик Bitrix Framework">
@@ -82,5 +112,6 @@ if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
                 </div>
             </div>
         </div>
+        <?php endif; ?>
     </div>
 </section>

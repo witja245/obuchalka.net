@@ -1,5 +1,7 @@
 <?
 if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
+
+$contactCardsIblockId = function_exists('obuchalka_get_iblock_id') ? obuchalka_get_iblock_id('Content', 'contact_cards') : 0;
 ?>
 <section class="page-hero">
     <div class="page-hero__bg"></div>
@@ -12,6 +14,14 @@ if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
 
 <section class="section">
     <div class="container">
+        <?php if ($contactCardsIblockId > 0): ?>
+        <?$APPLICATION->IncludeComponent(
+            "obuchalka:content_list",
+            "contact_cards",
+            array("IBLOCK_ID" => $contactCardsIblockId, "SORT_BY1" => "SORT", "SORT_ORDER1" => "ASC"),
+            false
+        );?>
+        <?php else: ?>
         <div class="grid grid--3" style="margin-bottom: 40px;">
             <div class="card contact-card">
                 <div class="contact-card__label">E-mail</div>
@@ -29,6 +39,7 @@ if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
                 <div class="contact-card__note">Работаю с клиентами по всей России</div>
             </div>
         </div>
+        <?php endif; ?>
 
         <div class="grid grid--2">
             <div class="card" style="padding: 40px;">

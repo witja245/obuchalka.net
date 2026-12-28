@@ -13,12 +13,16 @@ $arParams["IBLOCK_ID"] = (int)($arParams["IBLOCK_ID"] ?? 0);
 $arParams["NEWS_COUNT"] = (int)($arParams["NEWS_COUNT"] ?? 50);
 $arParams["SORT_BY1"] = (string)($arParams["SORT_BY1"] ?? "SORT");
 $arParams["SORT_ORDER1"] = (string)($arParams["SORT_ORDER1"] ?? "ASC");
+$arParams["CATEGORY"] = (string)($arParams["CATEGORY"] ?? "");
 
 if ($arParams["IBLOCK_ID"] <= 0) {
     return;
 }
 
 $arFilter = ["IBLOCK_ID" => $arParams["IBLOCK_ID"], "ACTIVE" => "Y"];
+if ($arParams["CATEGORY"] !== "") {
+    $arFilter["PROPERTY_CATEGORY"] = $arParams["CATEGORY"];
+}
 $arSort = [$arParams["SORT_BY1"] => $arParams["SORT_ORDER1"], "ID" => "ASC"];
 
 $arResult["ITEMS"] = [];
