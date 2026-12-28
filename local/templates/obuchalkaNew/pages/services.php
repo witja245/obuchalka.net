@@ -2,11 +2,7 @@
 if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
 
 // ID инфоблока услуг
-$servicesIblockId = 0;
-if (CModule::IncludeModule('iblock')) {
-    $res = CIBlock::GetList([], ['TYPE' => 'Content', 'CODE' => 'services'])->Fetch();
-    $servicesIblockId = $res ? (int)$res['ID'] : 0;
-}
+$servicesIblockId = function_exists('obuchalka_get_iblock_id') ? obuchalka_get_iblock_id('Content', 'services') : 0;
 ?>
 <section class="page-hero">
     <div class="page-hero__bg"></div>

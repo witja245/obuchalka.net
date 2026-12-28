@@ -30,8 +30,11 @@ if ($existing) {
         'IBLOCK_TYPE_ID' => $IBLOCK_TYPE,
         'SITE_ID' => ['s1'],
         'SORT' => 100,
+        'WORKFLOW' => 'N',
         'LIST_PAGE_URL' => '',
         'DETAIL_PAGE_URL' => '',
+        'ELEMENTS_NAME' => 'Услуги',
+        'ELEMENT_NAME' => 'Услуга',
     ]);
     if ($iblockId <= 0) {
         fwrite(STDERR, "Ошибка создания инфоблока: {$ib->LAST_ERROR}\n");

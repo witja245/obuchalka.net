@@ -260,3 +260,21 @@ function shortNumber($number) {
     }
     return $number;
 }
+
+/**
+ * ID инфоблока по типу и символьному коду напрямую из БД.
+ * Нужен, т.к. CIBlock::GetList кеширует список и не видит инфоблоки,
+ * созданные из CLI-миграций (до сброса кеша через админку).
+ */
+function obuchalka_get_iblock_id($type, $code)
+{
+    global $DB;
+    if (!is_object($DB)) {
+        return 0;
+    }
+    $type = $DB->ForSql((string)$type);
+    $code = $DB->ForSql((string)$code);
+    $res = $DB->Query("SELECT ID FROM b_iblock WHERE IBLOCK_TYPE_ID='" . $type . "' AND CODE='" . $code . "'");
+    $row = $res ? $res->Fetch() : false;
+    return $row ? (int)$row['ID'] : 0;
+}
