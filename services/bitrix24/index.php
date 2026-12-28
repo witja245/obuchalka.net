@@ -1,8 +1,3 @@
-<?
-require($_SERVER['DOCUMENT_ROOT'] . '/bitrix/header.php');
-$APPLICATION->SetTitle('Модули и разработка для Битрикс24');
-$APPLICATION->SetPageProperty('title', 'Модули и разработка для Битрикс24 — заказать | obuchalka.net');
-$APPLICATION->SetPageProperty('description', 'Создание модулей и разработка для Битрикс24: CRM, REST API, обработчики событий, интеграции и автоматизация бизнес-процессов.');
-echo '<section class="pt-50 pb-50"><div class="container"><h1>Модули и разработка для Битрикс24</h1><p>Страница доступна в новом шаблоне. Для заказа перейдите к <a href="/services/">услугам</a>.</p></div></section>';
-require($_SERVER['DOCUMENT_ROOT'] . '/bitrix/footer.php');
-?>
+<?php
+require($_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php');
+LocalRedirect('/services/#bitrix24', true, '301 Moved Permanently');
