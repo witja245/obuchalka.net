@@ -35,11 +35,38 @@
     var prev = slider.querySelector('[data-reviews-prev]');
     var next = slider.querySelector('[data-reviews-next]');
     if (!track) return;
+
     function step() {
         var card = track.querySelector('.reviews-card');
         return card ? card.offsetWidth + 20 : 340;
     }
     if (prev) prev.addEventListener('click', function () { track.scrollBy({ left: -step(), behavior: 'smooth' }); });
     if (next) next.addEventListener('click', function () { track.scrollBy({ left: step(), behavior: 'smooth' }); });
+
+    // Перетаскивание мышкой (drag-to-scroll)
+    var isDown = false, startX = 0, scrollLeft = 0, moved = false;
+
+    track.addEventListener('mousedown', function (e) {
+        isDown = true;
+        moved = false;
+        startX = e.pageX - track.getBoundingClientRect().left + track.scrollLeft;
+        scrollLeft = track.scrollLeft;
+        track.classList.add('is-dragging');
+    });
+    window.addEventListener('mousemove', function (e) {
+        if (!isDown) return;
+        e.preventDefault();
+        var x = e.pageX - track.getBoundingClientRect().left + track.scrollLeft;
+        var walk = x - startX;
+        if (Math.abs(walk) > 3) moved = true;
+        track.scrollLeft = scrollLeft - walk;
+    });
+    window.addEventListener('mouseup', function () {
+        isDown = false;
+        track.classList.remove('is-dragging');
+    });
+    track.addEventListener('click', function (e) {
+        if (moved) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
 })();
 </script>

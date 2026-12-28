@@ -1506,7 +1506,10 @@ h1, h2, h3, h4 {
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
     padding-bottom: 4px;
+    cursor: grab;
+    user-select: none;
 }
+.reviews-slider__track.is-dragging { cursor: grabbing; scroll-snap-type: none; }
 .reviews-slider__track::-webkit-scrollbar { display: none; }
 .reviews-card {
     flex: 0 0 340px;
