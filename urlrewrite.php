@@ -10,10 +10,10 @@ $arUrlRewrite=array (
   ),
   36 =>
   array (
-    'CONDITION' => '#^/articles/#',
+    'CONDITION' => '#^/blog/#',
     'RULE' => '',
     'ID' => 'bitrix:news',
-    'PATH' => '/articles/index.php',
+    'PATH' => '/blog/index.php',
     'SORT' => 100,
   ),
   1 =>

@@ -6,7 +6,7 @@ $aMenuLinksExt = $APPLICATION->IncludeComponent(
     "",
     array(
         "IS_SEF" => "Y",
-        "SEF_BASE_URL" => "/articles/",
+        "SEF_BASE_URL" => "/blog/",
         "SECTION_PAGE_URL" => "#SECTION_CODE_PATH#/",
         "DETAIL_PAGE_URL" => "#SECTION_CODE_PATH#/#ELEMENT_CODE#/",
         "IBLOCK_TYPE" => "Content",

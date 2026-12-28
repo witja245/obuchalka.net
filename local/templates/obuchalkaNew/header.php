@@ -10,7 +10,7 @@ $currentPage = $APPLICATION->GetCurPage();
 $pageKey = 'home';
 if (strpos($currentPage, '/services/') === 0) {
     $pageKey = 'services';
-} elseif (strpos($currentPage, '/articles/') === 0) {
+} elseif (strpos($currentPage, '/blog/') === 0) {
     $pageKey = 'blog';
 } elseif (strpos($currentPage, '/about/') === 0) {
     $pageKey = 'about';
@@ -58,7 +58,7 @@ if (strpos($currentPage, '/services/') === 0) {
         <nav class="nav" aria-label="Основное меню">
             <a class="nav__link<?= $pageKey === 'home' ? ' is-active' : '' ?>" href="/"<?= $pageKey === 'home' ? ' aria-current="page"' : '' ?>>Главная</a>
             <a class="nav__link<?= $pageKey === 'services' ? ' is-active' : '' ?>" href="/services/"<?= $pageKey === 'services' ? ' aria-current="page"' : '' ?>>Услуги</a>
-            <a class="nav__link<?= $pageKey === 'blog' ? ' is-active' : '' ?>" href="/articles/bitriks/"<?= $pageKey === 'blog' ? ' aria-current="page"' : '' ?>>Блог</a>
+            <a class="nav__link<?= $pageKey === 'blog' ? ' is-active' : '' ?>" href="/blog/"<?= $pageKey === 'blog' ? ' aria-current="page"' : '' ?>>Блог</a>
             <a class="nav__link<?= $pageKey === 'about' ? ' is-active' : '' ?>" href="/about/"<?= $pageKey === 'about' ? ' aria-current="page"' : '' ?>>Об авторе</a>
             <a class="nav__link<?= $pageKey === 'contacts' ? ' is-active' : '' ?>" href="/contacts/"<?= $pageKey === 'contacts' ? ' aria-current="page"' : '' ?>>Контакты</a>
         </nav>
@@ -78,7 +78,7 @@ if (strpos($currentPage, '/services/') === 0) {
 <nav class="mobile-nav" aria-label="Мобильное меню" data-mobile-nav>
     <a class="mobile-nav__link<?= $pageKey === 'home' ? ' is-active' : '' ?>" href="/">Главная</a>
     <a class="mobile-nav__link<?= $pageKey === 'services' ? ' is-active' : '' ?>" href="/services/">Услуги</a>
-    <a class="mobile-nav__link<?= $pageKey === 'blog' ? ' is-active' : '' ?>" href="/articles/bitriks/">Блог</a>
+    <a class="mobile-nav__link<?= $pageKey === 'blog' ? ' is-active' : '' ?>" href="/blog/">Блог</a>
     <a class="mobile-nav__link<?= $pageKey === 'about' ? ' is-active' : '' ?>" href="/about/">Об авторе</a>
     <a class="mobile-nav__link<?= $pageKey === 'contacts' ? ' is-active' : '' ?>" href="/contacts/">Контакты</a>
     <a class="btn btn--primary btn--block" href="/contacts/">Обсудить задачу</a>

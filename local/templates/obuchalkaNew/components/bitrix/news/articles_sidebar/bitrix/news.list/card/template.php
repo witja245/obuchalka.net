@@ -33,3 +33,20 @@ $this->setFrameMode(true);
         </article>
     <?php endforeach; ?>
 </div>
+<?php if ($arResult["NavPageCount"] > 1): ?>
+<div class="pagination">
+    <?php
+    $navQuery = $arResult["NavQueryString"] !== "" ? $arResult["NavQueryString"] . "&amp;" : "";
+    $navNum = $arResult["NavNum"];
+    $curPage = (int)$arResult["NavPageNomer"];
+    $totalPages = (int)$arResult["NavPageCount"];
+    ?>
+    <?php if ($curPage > 1): ?>
+        <a class="btn btn--ghost" href="<?= $arResult["sUrlPath"] ?>?<?= $navQuery ?>PAGEN_<?= $navNum ?>=<?= $curPage - 1 ?>">← Назад</a>
+    <?php endif; ?>
+    <span class="pagination__pages"><?= $curPage ?> из <?= $totalPages ?></span>
+    <?php if ($curPage < $totalPages): ?>
+        <a class="btn btn--primary" href="<?= $arResult["sUrlPath"] ?>?<?= $navQuery ?>PAGEN_<?= $navNum ?>=<?= $curPage + 1 ?>">Вперёд →</a>
+    <?php endif; ?>
+</div>
+<?php endif; ?>

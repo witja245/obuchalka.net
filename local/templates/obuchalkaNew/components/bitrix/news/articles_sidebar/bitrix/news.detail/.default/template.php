@@ -14,7 +14,7 @@ $this->setFrameMode(true);
 ?>
 <div class="article-head">
     <div class="container">
-        <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span class="sep">/</span><a href="/articles/bitriks/">Блог</a><span class="sep">/</span><span><?= $arResult["NAME"] ?></span></nav>
+        <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span class="sep">/</span><a href="/blog/">Блог</a><span class="sep">/</span><span><?= $arResult["NAME"] ?></span></nav>
         <div class="article-head__meta">
             <?php if (!empty($arResult["DISPLAY_ACTIVE_FROM"])): ?><span><?= $arResult["DISPLAY_ACTIVE_FROM"] ?></span><?php endif; ?>
             <?php if (!empty($arResult["TAGS"])): ?><span class="dot"></span><span><?= $arResult["TAGS"] ?></span><?php endif; ?>

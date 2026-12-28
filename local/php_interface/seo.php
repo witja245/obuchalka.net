@@ -5,7 +5,7 @@
  *  - canonical, Open Graph, Twitter Card, JSON-LD в <head> (через отложенный буфер Битрикса,
  *    поэтому данные, заданные компонентами ниже по странице, тоже попадают в head);
  *  - запасной meta description, если страница его не задала;
- *  - 301-редирект со старых адресов статей (/articles/cms-fraemwork/... и т.п.) на актуальные,
+ *  - 301-редирект со старых адресов статей (/blog/cms-fraemwork/... и т.п.) на актуальные,
  *    если страница отдала 404.
  *
  * Использование в шаблонах/компонентах:
@@ -21,7 +21,7 @@ class ObuchalkaSeo
     const SITE_NAME = 'obuchalka.net — разработка на 1С-Битрикс и Битрикс24';
     const AUTHOR_NAME = 'Виктор';
     const ARTICLES_IBLOCK_ID = 10;
-    const ARTICLES_FOLDER = '/articles/';
+    const ARTICLES_FOLDER = '/blog/';
     const DEFAULT_DESCRIPTION = 'Разработка и доработка на 1С-Битрикс и Битрикс24: модули, интеграции по REST API, кастомные компоненты, D7 ORM. Статьи и практика на obuchalka.net.';
     const DEFAULT_IMAGE = '/local/templates/obuchalkaNew/assets/img/favicon.svg';
 
@@ -200,7 +200,7 @@ class ObuchalkaSeo
         }
     }
 
-    /** Актуальный URL статьи по символьному коду (шаблон: /articles/#SECTION_CODE#/#ELEMENT_CODE#/) */
+    /** Актуальный URL статьи по символьному коду (шаблон: /blog/#SECTION_CODE#/#ELEMENT_CODE#/) */
     public static function findElementUrl($code)
     {
         $res = \CIBlockElement::GetList(
@@ -228,7 +228,7 @@ class ObuchalkaSeo
         return self::ARTICLES_FOLDER . $sec['CODE'] . '/' . $el['CODE'] . '/';
     }
 
-    /** Актуальный URL раздела по символьному коду (шаблон: /articles/#SECTION_CODE_PATH#/) */
+    /** Актуальный URL раздела по символьному коду (шаблон: /blog/#SECTION_CODE_PATH#/) */
     public static function findSectionUrl($code)
     {
         $sec = \CIBlockSection::GetList(
@@ -254,7 +254,7 @@ class ObuchalkaSeo
         return self::ARTICLES_FOLDER . implode('/', $codes) . '/';
     }
     /**
-     * Обработчик OnBeforeProlog: старые пути статей /articles/cms-fraemwork/<раздел>/<код>/
+     * Обработчик OnBeforeProlog: старые пути статей /blog/cms-fraemwork/<раздел>/<код>/
      * отдают 200 (совпадают с шаблоном SECTION_CODE_PATH старой структуры) и создают
      * дубли страниц. Находим актуальный адрес по символьному коду и делаем 301.
      */
@@ -264,7 +264,7 @@ class ObuchalkaSeo
             return;
         }
         $path = parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH);
-        if (!is_string($path) || !preg_match('#^/articles/cms-fraemwork/(.+?)/?$#', $path, $m)) {
+        if (!is_string($path) || !preg_match('#^/blog/cms-fraemwork/(.+?)/?$#', $path, $m)) {
             return;
         }
         if (!\Bitrix\Main\Loader::includeModule('iblock')) {

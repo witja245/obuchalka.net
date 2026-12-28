@@ -16,7 +16,7 @@ $APPLICATION->SetPageProperty('title', 'Страница не найдена (40
         <p>Возможно, страница была перемещена или удалена. Проверьте адрес или перейдите на главную, чтобы найти нужный материал.</p>
         <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
             <a class="btn btn--primary" href="/">На главную</a>
-            <a class="btn btn--ghost" href="/articles/bitriks/">В блог</a>
+            <a class="btn btn--ghost" href="/blog/">В блог</a>
         </div>
     </div>
 </section>
