@@ -23,7 +23,7 @@ class ObuchalkaSeo
     const ARTICLES_IBLOCK_ID = 10;
     const ARTICLES_FOLDER = '/articles/';
     const DEFAULT_DESCRIPTION = 'Разработка и доработка на 1С-Битрикс и Битрикс24: модули, интеграции по REST API, кастомные компоненты, D7 ORM. Статьи и практика на obuchalka.net.';
-    const DEFAULT_IMAGE = '/local/templates/obuchalkaModern/assets/imgs/theme/logo1.png';
+    const DEFAULT_IMAGE = '/local/templates/obuchalkaNew/assets/img/favicon.svg';
 
     private static $data = [];
     private static $jsonLd = [];

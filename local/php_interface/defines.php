@@ -1,5 +1,4 @@
 <?php
-define('DEFAULT_TEMPLATE_PATH','/local/templates/.default');
 define('DEFAULT_TEMPLATE_MAIN_PATH','/local/templates/obuchalkaNew');
 define('DEFAULT_PLUGIN_PATH','/local/plugins');
 
