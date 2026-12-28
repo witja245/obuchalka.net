@@ -1,5 +1,7 @@
 <?
 if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
+
+$tariffsIblockId = function_exists('obuchalka_get_iblock_id') ? obuchalka_get_iblock_id('Content', 'tariffs') : 0;
 ?>
 <section class="hero">
     <div class="hero__bg"></div>
@@ -51,45 +53,17 @@ if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
             <h2 class="section-title">Выберите формат</h2>
             <p class="section-sub">От разовой доработки до постоянного сопровождения проекта.</p>
         </div>
-        <div class="tariffs">
-            <div class="tariff">
-                <div class="tariff__name">Разово</div>
-                <p class="tariff__desc">Конкретная задача с понятным ТЗ и фиксированной оценкой.</p>
-                <div class="tariff__price"><span class="tariff__now">от 15 000 ₽</span> <span class="tariff__per">за задачу</span></div>
-                <ul class="tariff__list">
-                    <li>Оценка сроков и стоимости до старта</li>
-                    <li>Фиксированная стоимость</li>
-                    <li>Сдача и проверка по ТЗ</li>
-                    <li>Гарантия на доработку</li>
-                </ul>
-                <a class="btn btn--ghost btn--block tariff__cta" href="/contacts/">Оставить заявку</a>
-            </div>
-            <div class="tariff tariff--featured">
-                <div class="tariff__badge">Рекомендуем</div>
-                <div class="tariff__name">Под ключ</div>
-                <p class="tariff__desc">Проект целиком: от аудита до запуска и передачи команде.</p>
-                <div class="tariff__price"><div class="tariff__now">от 60 000 ₽</div><span class="tariff__per">за проект</span></div>
-                <ul class="tariff__list">
-                    <li>Аудит и ТЗ</li>
-                    <li>Разработка и тестирование</li>
-                    <li>Запуск в проде</li>
-                    <li>Документация и обучение</li>
-                    <li>Сопровождение после запуска</li>
-                </ul>
-                <a class="btn btn--primary btn--block tariff__cta" href="/contacts/">Обсудить проект</a>
-            </div>
-            <div class="tariff">
-                <div class="tariff__name">Сопровождение</div>
-                <p class="tariff__desc">Постоянная поддержка и развитие уже работающего проекта.</p>
-                <div class="tariff__price"><span class="tariff__now">от 20 000 ₽</span> <span class="tariff__per">в месяц</span></div>
-                <ul class="tariff__list">
-                    <li>Выделенный объём часов</li>
-                    <li>Обновления ядра и модулей</li>
-                    <li>Исправление ошибок</li>
-                    <li>Приоритетная реакция</li>
-                </ul>
-                <a class="btn btn--ghost btn--block tariff__cta" href="/contacts/">Оставить заявку</a>
-            </div>
-        </div>
+        <?php if ($tariffsIblockId > 0): ?>
+        <?$APPLICATION->IncludeComponent(
+            "obuchalka:content_list",
+            "tariffs",
+            array(
+                "IBLOCK_ID" => $tariffsIblockId,
+                "SORT_BY1" => "SORT",
+                "SORT_ORDER1" => "ASC",
+            ),
+            false
+        );?>
+        <?php endif; ?>
     </div>
 </section>
