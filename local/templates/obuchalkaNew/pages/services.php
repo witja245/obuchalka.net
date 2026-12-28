@@ -20,24 +20,15 @@ $servicesIblockId = function_exists('obuchalka_get_iblock_id') ? obuchalka_get_i
             <span class="kicker">Битрикс24</span>
             <h2 class="section-title">Доработка <span class="accent-em">Битрикс24</span></h2>
         </div>
-        <?$GLOBALS['obuchalkaServicesFilterB24'] = ['PROPERTY_CATEGORY' => 'bitrix24'];?>
         <?$APPLICATION->IncludeComponent(
-            "bitrix:news.list",
-            "service_cards",
+            "obuchalka:service_cards",
+            "",
             array(
-                "IBLOCK_TYPE" => "Content",
                 "IBLOCK_ID" => $servicesIblockId,
+                "CATEGORY" => "bitrix24",
                 "NEWS_COUNT" => "50",
                 "SORT_BY1" => "SORT",
                 "SORT_ORDER1" => "ASC",
-                "FILTER_NAME" => "obuchalkaServicesFilterB24",
-                "FIELD_CODE" => array("NAME", "PREVIEW_TEXT"),
-                "PROPERTY_CODE" => array(),
-                "CACHE_TYPE" => "A",
-                "CACHE_TIME" => "36000000",
-                "SET_TITLE" => "N",
-                "DISPLAY_PREVIEW_TEXT" => "Y",
-                "COMPONENT_TEMPLATE" => "service_cards",
             ),
             false
         );?>
@@ -50,24 +41,15 @@ $servicesIblockId = function_exists('obuchalka_get_iblock_id') ? obuchalka_get_i
             <span class="kicker">1С-Битрикс</span>
             <h2 class="section-title">Доработка <span class="accent-em">1С-Битрикс</span></h2>
         </div>
-        <?$GLOBALS['obuchalkaServicesFilterBitrix'] = ['PROPERTY_CATEGORY' => 'bitrix'];?>
         <?$APPLICATION->IncludeComponent(
-            "bitrix:news.list",
-            "service_cards",
+            "obuchalka:service_cards",
+            "",
             array(
-                "IBLOCK_TYPE" => "Content",
                 "IBLOCK_ID" => $servicesIblockId,
+                "CATEGORY" => "bitrix",
                 "NEWS_COUNT" => "50",
                 "SORT_BY1" => "SORT",
                 "SORT_ORDER1" => "ASC",
-                "FILTER_NAME" => "obuchalkaServicesFilterBitrix",
-                "FIELD_CODE" => array("NAME", "PREVIEW_TEXT"),
-                "PROPERTY_CODE" => array(),
-                "CACHE_TYPE" => "A",
-                "CACHE_TIME" => "36000000",
-                "SET_TITLE" => "N",
-                "DISPLAY_PREVIEW_TEXT" => "Y",
-                "COMPONENT_TEMPLATE" => "service_cards",
             ),
             false
         );?>
