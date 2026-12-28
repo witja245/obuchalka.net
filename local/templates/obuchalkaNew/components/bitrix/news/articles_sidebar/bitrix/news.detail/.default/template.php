@@ -24,7 +24,17 @@ $this->setFrameMode(true);
     </div>
 </div>
 <div class="container">
-    <article class="article-body">
-        <?= $arResult["DETAIL_TEXT"] ?>
-    </article>
+    <div class="article-layout">
+        <article class="article-body">
+            <?= $arResult["DETAIL_TEXT"] ?>
+        </article>
+        <aside class="toc" aria-label="Содержание статьи">
+            <h2 class="toc__title">В этой статье</h2>
+            <ol class="toc__list"></ol>
+            <div class="toc__cta">
+                <p>Нужна доработка на 1С-Битрикс или Битрикс24?</p>
+                <a href="/contacts/">Обсудить задачу →</a>
+            </div>
+        </aside>
+    </div>
 </div>
