@@ -8,23 +8,23 @@
 
 **Главная (светлая тема)**
 
-![Главная — светлая тема](screenshots/index-light.png)
+![Главная — светлая тема](post/obuchalka-zc/screenshots/index-light.png)
 
 **Главная (тёмная тема)**
 
-![Главная — тёмная тема](screenshots/index-dark.png)
+![Главная — тёмная тема](post/obuchalka-zc/screenshots/index-dark.png)
 
 **Статья с кодом, оглавлением и комментариями**
 
-![Статья](screenshots/article.png)
+![Статья](post/obuchalka-zc/screenshots/article.png)
 
 **Об авторе**
 
-![Об авторе](screenshots/about.png)
+![Об авторе](post/obuchalka-zc/screenshots/about.png)
 
 **Мобильная версия**
 
-![Мобильная версия](screenshots/index-mobile.png)
+![Мобильная версия](post/obuchalka-zc/screenshots/index-mobile.png)
 
 ## Возможности
 
