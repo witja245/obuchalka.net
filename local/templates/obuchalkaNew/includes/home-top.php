@@ -1,5 +1,18 @@
 <?
 if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
+
+$getIblock = function ($code) {
+    return function_exists('obuchalka_get_iblock_id') ? obuchalka_get_iblock_id('Content', $code) : 0;
+};
+$tariffsIblockId = $getIblock('tariffs');
+$stepsIblockId = $getIblock('steps');
+$statsIblockId = $getIblock('stats');
+$advantagesIblockId = $getIblock('advantages');
+$homeServicesIblockId = $getIblock('home_services');
+$tagsIblockId = $getIblock('tags');
+$forWhomIblockId = $getIblock('for_whom');
+$faqIblockId = $getIblock('faq');
+$reviewsIblockId = $getIblock('reviews');
 ?>
 <section class="hero">
     <div class="hero__bg"></div>
@@ -20,11 +33,9 @@ if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
         </div>
         <p class="hero__note">Оценка сроков и стоимости — до старта работ.</p>
 
-        <div class="hero__metrics">
-            <div class="metric"><div class="metric__num">10<span>+</span> лет</div><div class="metric__label">опыта разработки на Битрикс</div></div>
-            <div class="metric"><div class="metric__num">100<span>+</span></div><div class="metric__label">доработанных проектов</div></div>
-            <div class="metric"><div class="metric__num">300<span>+</span></div><div class="metric__label">статей о платформе</div></div>
-        </div>
+        <?php if ($statsIblockId > 0): ?>
+        <?$APPLICATION->IncludeComponent("obuchalka:content_list", "metrics", array("IBLOCK_ID" => $statsIblockId, "SORT_BY1" => "SORT", "SORT_ORDER1" => "ASC"), false);?>
+        <?php endif; ?>
     </div>
 </section>
 
@@ -35,12 +46,53 @@ if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
             <h2 class="section-title">От задачи до работающего решения</h2>
             <p class="section-sub">Каждый проект проходит полный цикл — от аудита процесса до запуска и передачи команде.</p>
         </div>
-        <div class="steps">
-            <div class="step card"><h3>Аудит процесса</h3><p>Разбираю текущую логику, нахожу узкие места и формулирую ТЗ под результат.</p></div>
-            <div class="step card"><h3>Решение</h3><p>Проектирую архитектуру: модуль, интеграция или доработка — с учётом версии ядра.</p></div>
-            <div class="step card"><h3>Запуск</h3><p>Разрабатываю, тестирую и выкатываю в прод, обучаю команду и передаю документацию.</p></div>
-            <div class="step card"><h3>Сопровождение</h3><p>Поддерживаю после запуска: обновления ядра, правки, доработки.</p></div>
+        <?php if ($stepsIblockId > 0): ?>
+        <?$APPLICATION->IncludeComponent("obuchalka:content_list", "steps", array("IBLOCK_ID" => $stepsIblockId, "CATEGORY" => "home", "SORT_BY1" => "SORT", "SORT_ORDER1" => "ASC"), false);?>
+        <?php endif; ?>
+    </div>
+</section>
+
+<section class="section section--alt">
+    <div class="container">
+        <div class="section-head">
+            <span class="kicker">Почему это работает</span>
+            <h2 class="section-title">Разработка, а не «настройка шаблона»</h2>
         </div>
+        <?php if ($advantagesIblockId > 0): ?>
+        <?$APPLICATION->IncludeComponent("obuchalka:content_list", "advantages", array("IBLOCK_ID" => $advantagesIblockId, "SORT_BY1" => "SORT", "SORT_ORDER1" => "ASC"), false);?>
+        <?php endif; ?>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-head">
+            <span class="kicker">Услуги</span>
+            <h2 class="section-title">Чем могу помочь</h2>
+        </div>
+        <?php if ($homeServicesIblockId > 0): ?>
+        <?$APPLICATION->IncludeComponent("obuchalka:content_list", "home_services", array("IBLOCK_ID" => $homeServicesIblockId, "SORT_BY1" => "SORT", "SORT_ORDER1" => "ASC"), false);?>
+        <?php endif; ?>
+    </div>
+</section>
+
+<section class="section section--tight">
+    <div class="container">
+        <?php if ($statsIblockId > 0): ?>
+        <?$APPLICATION->IncludeComponent("obuchalka:content_list", "stats", array("IBLOCK_ID" => $statsIblockId, "SORT_BY1" => "SORT", "SORT_ORDER1" => "ASC"), false);?>
+        <?php endif; ?>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-head section-head--center">
+            <span class="kicker">Технологии</span>
+            <h2 class="section-title">Стек, с которым работаю</h2>
+        </div>
+        <?php if ($tagsIblockId > 0): ?>
+        <?$APPLICATION->IncludeComponent("obuchalka:content_list", "tags", array("IBLOCK_ID" => $tagsIblockId, "SORT_BY1" => "SORT", "SORT_ORDER1" => "ASC"), false);?>
+        <?php endif; ?>
     </div>
 </section>
 
@@ -51,45 +103,88 @@ if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
             <h2 class="section-title">Выберите формат</h2>
             <p class="section-sub">От разовой доработки до постоянного сопровождения проекта.</p>
         </div>
-        <div class="tariffs">
-            <div class="tariff">
-                <div class="tariff__name">Разово</div>
-                <p class="tariff__desc">Конкретная задача с понятным ТЗ и фиксированной оценкой.</p>
-                <div class="tariff__price"><span class="tariff__now">от 15 000 ₽</span> <span class="tariff__per">за задачу</span></div>
-                <ul class="tariff__list">
-                    <li>Оценка сроков и стоимости до старта</li>
-                    <li>Фиксированная стоимость</li>
-                    <li>Сдача и проверка по ТЗ</li>
-                    <li>Гарантия на доработку</li>
-                </ul>
-                <a class="btn btn--ghost btn--block tariff__cta" href="/contacts/">Оставить заявку</a>
-            </div>
-            <div class="tariff tariff--featured">
-                <div class="tariff__badge">Рекомендуем</div>
-                <div class="tariff__name">Под ключ</div>
-                <p class="tariff__desc">Проект целиком: от аудита до запуска и передачи команде.</p>
-                <div class="tariff__price"><div class="tariff__now">от 60 000 ₽</div><span class="tariff__per">за проект</span></div>
-                <ul class="tariff__list">
-                    <li>Аудит и ТЗ</li>
-                    <li>Разработка и тестирование</li>
-                    <li>Запуск в проде</li>
-                    <li>Документация и обучение</li>
-                    <li>Сопровождение после запуска</li>
-                </ul>
-                <a class="btn btn--primary btn--block tariff__cta" href="/contacts/">Обсудить проект</a>
-            </div>
-            <div class="tariff">
-                <div class="tariff__name">Сопровождение</div>
-                <p class="tariff__desc">Постоянная поддержка и развитие уже работающего проекта.</p>
-                <div class="tariff__price"><span class="tariff__now">от 20 000 ₽</span> <span class="tariff__per">в месяц</span></div>
-                <ul class="tariff__list">
-                    <li>Выделенный объём часов</li>
-                    <li>Обновления ядра и модулей</li>
-                    <li>Исправление ошибок</li>
-                    <li>Приоритетная реакция</li>
-                </ul>
-                <a class="btn btn--ghost btn--block tariff__cta" href="/contacts/">Оставить заявку</a>
-            </div>
+        <?php if ($tariffsIblockId > 0): ?>
+        <?$APPLICATION->IncludeComponent("obuchalka:content_list", "tariffs", array("IBLOCK_ID" => $tariffsIblockId, "SORT_BY1" => "SORT", "SORT_ORDER1" => "ASC"), false);?>
+        <?php endif; ?>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-head">
+            <span class="kicker">Блог</span>
+            <h2 class="section-title">Свежие статьи</h2>
         </div>
+        <?$APPLICATION->IncludeComponent(
+            "bitrix:news.list",
+            "card",
+            array(
+                "IBLOCK_TYPE" => "Content",
+                "IBLOCK_ID" => "10",
+                "NEWS_COUNT" => "3",
+                "SORT_BY1" => "ACTIVE_FROM",
+                "SORT_ORDER1" => "DESC",
+                "DETAIL_URL" => "/blog/#SECTION_CODE#/#ELEMENT_CODE#/",
+                "FIELD_CODE" => array("NAME", "PREVIEW_TEXT"),
+                "PROPERTY_CODE" => array(),
+                "CACHE_TYPE" => "A",
+                "CACHE_TIME" => "36000000",
+                "SET_TITLE" => "N",
+                "DISPLAY_PREVIEW_TEXT" => "Y",
+                "DISPLAY_DATE" => "Y",
+            ),
+            false
+        );?>
+        <div class="section-foot"><a class="btn btn--ghost" href="/blog/">Все статьи</a></div>
+    </div>
+</section>
+
+<section class="section section--alt">
+    <div class="container">
+        <div class="section-head section-head--center">
+            <span class="kicker">Для кого</span>
+            <h2 class="section-title">Кому это подходит</h2>
+        </div>
+        <?php if ($forWhomIblockId > 0): ?>
+        <?$APPLICATION->IncludeComponent("obuchalka:content_list", "for_whom", array("IBLOCK_ID" => $forWhomIblockId, "SORT_BY1" => "SORT", "SORT_ORDER1" => "ASC"), false);?>
+        <?php endif; ?>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-head section-head--center">
+            <span class="kicker">Отзывы</span>
+            <h2 class="section-title">Что говорят клиенты</h2>
+        </div>
+        <?php if ($reviewsIblockId > 0): ?>
+        <?$APPLICATION->IncludeComponent("obuchalka:content_list", "reviews", array("IBLOCK_ID" => $reviewsIblockId, "SORT_BY1" => "SORT", "SORT_ORDER1" => "ASC"), false);?>
+        <?php endif; ?>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="consult">
+            <div class="consult__copy">
+                <span class="kicker">Консультация</span>
+                <h2>Расскажите, что хотите автоматизировать</h2>
+                <p>Опишите задачу — я посмотрю, предложу решение и следующий шаг. Оценка сроков и стоимости — бесплатно и до старта работ.</p>
+                <a class="btn btn--primary btn--lg" href="/contacts/">Оставить заявку</a>
+            </div>
+            <div class="consult__media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/><path d="M8 9h8M8 13h5"/></svg></div>
+        </div>
+    </div>
+</section>
+
+<section class="section section--tight">
+    <div class="container">
+        <div class="section-head section-head--center">
+            <span class="kicker">FAQ</span>
+            <h2 class="section-title">Частые вопросы</h2>
+        </div>
+        <?php if ($faqIblockId > 0): ?>
+        <?$APPLICATION->IncludeComponent("obuchalka:content_list", "faq", array("IBLOCK_ID" => $faqIblockId, "SORT_BY1" => "SORT", "SORT_ORDER1" => "ASC"), false);?>
+        <?php endif; ?>
     </div>
 </section>

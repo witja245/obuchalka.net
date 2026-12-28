@@ -3,6 +3,7 @@ if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
 
 // ID инфоблока услуг
 $servicesIblockId = function_exists('obuchalka_get_iblock_id') ? obuchalka_get_iblock_id('Content', 'services') : 0;
+$stepsIblockId = function_exists('obuchalka_get_iblock_id') ? obuchalka_get_iblock_id('Content', 'steps') : 0;
 ?>
 <section class="page-hero">
     <div class="page-hero__bg"></div>
@@ -63,12 +64,21 @@ $servicesIblockId = function_exists('obuchalka_get_iblock_id') ? obuchalka_get_i
             <span class="kicker">Процесс</span>
             <h2 class="section-title">Как строится работа</h2>
         </div>
+        <?php if ($stepsIblockId > 0): ?>
+        <?$APPLICATION->IncludeComponent(
+            "obuchalka:content_list",
+            "steps",
+            array("IBLOCK_ID" => $stepsIblockId, "CATEGORY" => "services", "SORT_BY1" => "SORT", "SORT_ORDER1" => "ASC"),
+            false
+        );?>
+        <?php else: ?>
         <div class="steps">
             <div class="step card"><h3>Заявка и аудит</h3><p>Вы описываете задачу — я разбираю текущую логику и задаю уточняющие вопросы.</p></div>
             <div class="step card"><h3>ТЗ и оценка</h3><p>Формулирую ТЗ, сроки и фиксированную стоимость. Согласовываем до старта.</p></div>
             <div class="step card"><h3>Разработка</h3><p>Делаю работу, показываю промежуточные результаты, держу в курсе.</p></div>
             <div class="step card"><h3>Запуск и передача</h3><p>Выкатываю в прод, передаю документацию и остаюсь на связи.</p></div>
         </div>
+        <?php endif; ?>
         <div class="section-foot"><a class="btn btn--primary btn--lg" href="/contacts/">Обсудить задачу</a></div>
     </div>
 </section>
