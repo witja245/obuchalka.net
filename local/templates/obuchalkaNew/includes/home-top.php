@@ -12,6 +12,7 @@ $homeServicesIblockId = $getIblock('home_services');
 $tagsIblockId = $getIblock('tags');
 $forWhomIblockId = $getIblock('for_whom');
 $faqIblockId = $getIblock('faq');
+$reviewsIblockId = $getIblock('reviews');
 ?>
 <section class="hero">
     <div class="hero__bg"></div>
@@ -146,6 +147,18 @@ $faqIblockId = $getIblock('faq');
         </div>
         <?php if ($forWhomIblockId > 0): ?>
         <?$APPLICATION->IncludeComponent("obuchalka:content_list", "for_whom", array("IBLOCK_ID" => $forWhomIblockId, "SORT_BY1" => "SORT", "SORT_ORDER1" => "ASC"), false);?>
+        <?php endif; ?>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-head section-head--center">
+            <span class="kicker">Отзывы</span>
+            <h2 class="section-title">Что говорят клиенты</h2>
+        </div>
+        <?php if ($reviewsIblockId > 0): ?>
+        <?$APPLICATION->IncludeComponent("obuchalka:content_list", "reviews", array("IBLOCK_ID" => $reviewsIblockId, "SORT_BY1" => "SORT", "SORT_ORDER1" => "ASC"), false);?>
         <?php endif; ?>
     </div>
 </section>
