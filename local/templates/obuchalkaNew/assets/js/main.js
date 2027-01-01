@@ -79,7 +79,7 @@
         '        <div class="footer__title">Блог</div>' +
         '        <nav class="footer__nav" aria-label="Блог">' +
         '          <a href="blog.html">Все материалы</a>' +
-        '          <a href="search.html">Поиск</a>' +
+        '          <a href="/search/">Поиск</a>' +
         '          <a href="article.html">Пример статьи</a>' +
         '        </nav>' +
         '      </div>' +
@@ -374,7 +374,7 @@
         modal.innerHTML =
             '<div class="search-modal__panel">' +
             '<div class="search-modal__head"><strong>Поиск по статьям о Битрикс</strong><button class="search-modal__close" type="button" data-search-close aria-label="Закрыть поиск"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>' +
-            '<form class="search-modal__form" action="search.html" method="get">' +
+            '<form class="search-modal__form" action="/search/" method="get">' +
             '<input name="q" type="search" placeholder="Например, CRM, D7 или события" autocomplete="off" required>' +
             '<button class="btn btn--primary" type="submit">Найти</button>' +
             '</form>' +
