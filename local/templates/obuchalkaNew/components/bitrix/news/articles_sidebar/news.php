@@ -43,7 +43,7 @@ $this->setFrameMode(true);
             }
         }
         arsort($blogTags);
-        ?>
+        ?><!-- DEBUG tag=[<?= htmlspecialcharsbx($currentTag) ?>] hex=<?= bin2hex($currentTag) ?> matching=<?= count($matchingIds) ?> firstTag=<?= $blogTags ? bin2hex(array_key_first($blogTags)) : 'none' ?> --><?php
         <?php if ($blogTags): ?>
         <div class="tags" style="margin-bottom: 36px;">
             <a class="tag<?= $currentTag === '' ? ' is-active' : '' ?>" href="/blog/">Все</a>
