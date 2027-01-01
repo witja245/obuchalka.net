@@ -43,6 +43,7 @@ $this->setFrameMode(true);
             }
         }
         arsort($blogTags);
+        file_put_contents($_SERVER["DOCUMENT_ROOT"] . "/upload/debug_tag.txt", "currentTag=" . bin2hex($currentTag) . " firstTag=" . (array_key_first($blogTags) !== null ? bin2hex(array_key_first($blogTags)) : 'none') . " matching=" . count($matchingIds) . "\n", FILE_APPEND);
         ?>
         <?php if ($blogTags): ?>
         <div class="tags" style="margin-bottom: 36px;">
