@@ -26,6 +26,33 @@ $this->setFrameMode(true);
 <section class="section">
     <div class="container">
         <?php
+        // Теги статей (категории блога)
+        $blogTags = [];
+        if (CModule::IncludeModule('iblock')) {
+            $rsTags = CIBlockElement::GetList([], ["IBLOCK_ID" => $arParams["IBLOCK_ID"], "ACTIVE" => "Y"], false, false, ["ID", "TAGS"]);
+            while ($eTag = $rsTags->GetNext()) {
+                foreach (explode(",", $eTag["TAGS"]) as $t) {
+                    $t = trim($t);
+                    if ($t !== "") $blogTags[$t] = ($blogTags[$t] ?? 0) + 1;
+                }
+            }
+        }
+        arsort($blogTags);
+        $currentTag = (string)($_GET["tag"] ?? "");
+        ?>
+        <?php if ($blogTags): ?>
+        <div class="tags" style="margin-bottom: 36px;">
+            <a class="tag<?= $currentTag === '' ? ' is-active' : '' ?>" href="/blog/">Все</a>
+            <?php foreach ($blogTags as $tagName => $tagCnt): ?>
+                <a class="tag<?= $currentTag === $tagName ? ' is-active' : '' ?>" href="/blog/?tag=<?= urlencode($tagName) ?>"><?= htmlspecialcharsbx($tagName) ?></a>
+            <?php endforeach; ?>
+        </div>
+        <?php endif; ?>
+        <?php
+        $GLOBALS["arrBlogFilter"] = [];
+        if ($currentTag !== "") {
+            $GLOBALS["arrBlogFilter"]["%TAGS"] = $currentTag;
+        }
         $APPLICATION->IncludeComponent(
             "bitrix:news.list",
             "card",
@@ -72,7 +99,7 @@ $this->setFrameMode(true);
                 "ACTIVE_DATE_FORMAT" => $arParams["LIST_ACTIVE_DATE_FORMAT"],
                 "USE_PERMISSIONS" => $arParams["USE_PERMISSIONS"],
                 "GROUP_PERMISSIONS" => $arParams["GROUP_PERMISSIONS"],
-                "FILTER_NAME" => $arParams["FILTER_NAME"],
+                "FILTER_NAME" => "arrBlogFilter",
                 "HIDE_LINK_WHEN_NO_DETAIL" => $arParams["HIDE_LINK_WHEN_NO_DETAIL"],
                 "CHECK_DATES" => $arParams["CHECK_DATES"],
             ],
