@@ -28,9 +28,9 @@
         return '' +
         '<header class="header">' +
         '  <div class="container header__inner">' +
-        '    <a class="logo" href="index.html" aria-label="Обучалка — на главную">' +
-        '      <span class="logo__mark" aria-hidden="true">о_</span>' +
-        '      <span class="logo__text"><span class="logo__name">обучалка<span>.net</span></span><span class="logo__tag">1С-Битрикс / Битрикс24</span></span>' +
+        '    <a class="logo" href="index.html" aria-label="Coderly — на главную">' +
+        '      <span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8 3 12l4 4"/><path d="m17 8 4 4-4 4"/><path d="m14 5-4 14"/></svg></span>' +
+        '      <span class="logo__text"><span class="logo__name">coderly<span>.ru</span></span><span class="logo__tag">разработка и автоматизация</span></span>' +
         '    </a>' +
         '    <nav class="nav" aria-label="Основное меню">' + nav + '</nav>' +
         '    <div class="header__cta"><a class="btn btn--primary" href="contacts.html">Обсудить задачу</a></div>' +
@@ -61,8 +61,8 @@
         '    <div class="footer__grid">' +
         '      <div class="footer__about">' +
         '        <a class="logo" href="index.html">' +
-        '          <span class="logo__mark" aria-hidden="true">о_</span>' +
-        '          <span class="logo__text"><span class="logo__name">обучалка<span>.net</span></span><span class="logo__tag">1С-Битрикс / Битрикс24</span></span>' +
+        '          <span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8 3 12l4 4"/><path d="m17 8 4 4-4 4"/><path d="m14 5-4 14"/></svg></span>' +
+        '          <span class="logo__text"><span class="logo__name">coderly<span>.ru</span></span><span class="logo__tag">разработка и автоматизация</span></span>' +
         '        </a>' +
         '        <p>Разработка и доработка на 1С-Битрикс и Битрикс24: модули, интеграции, автоматизация бизнес-процессов. Статьи только о платформе Битрикс.</p>' +
         '      </div>' +
@@ -97,7 +97,7 @@
         '      </div>' +
         '    </div>' +
         '    <div class="footer__bottom">' +
-        '      <div>© 2021–' + new Date().getFullYear() + ' / ОБУЧАЛКА.NET</div>' +
+        '      <div>© 2021–' + new Date().getFullYear() + ' / CODERLY</div>' +
         '      <div><a href="about.html">Об авторе</a> · <a href="contacts.html">Контакты</a></div>' +
         '    </div>' +
         '  </div>' +

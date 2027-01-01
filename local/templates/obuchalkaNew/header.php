@@ -51,9 +51,9 @@ if (strpos($currentPage, '/services/') === 0) {
 <? $APPLICATION->ShowPanel(); ?>
 <header class="header">
     <div class="container header__inner">
-        <a class="logo" href="/" aria-label="Обучалка — на главную">
-            <span class="logo__mark" aria-hidden="true">о_</span>
-            <span class="logo__text"><span class="logo__name">обучалка<span>.net</span></span><span class="logo__tag">1С-Битрикс / Битрикс24</span></span>
+        <a class="logo" href="/" aria-label="Coderly — на главную">
+            <span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8 3 12l4 4"/><path d="m17 8 4 4-4 4"/><path d="m14 5-4 14"/></svg></span>
+            <span class="logo__text"><span class="logo__name">coderly<span>.ru</span></span><span class="logo__tag">разработка и автоматизация</span></span>
         </a>
         <nav class="nav" aria-label="Основное меню">
             <a class="nav__link<?= $pageKey === 'home' ? ' is-active' : '' ?>" href="/"<?= $pageKey === 'home' ? ' aria-current="page"' : '' ?>>Главная</a>
