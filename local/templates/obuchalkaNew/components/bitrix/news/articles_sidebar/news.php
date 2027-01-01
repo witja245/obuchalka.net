@@ -26,19 +26,23 @@ $this->setFrameMode(true);
 <section class="section">
     <div class="container">
         <?php
-        // Теги статей (категории блога)
+        // Теги статей (категории блога) + фильтр по ID (обход поискового индекса)
+        $currentTag = (string)($_GET["tag"] ?? "");
         $blogTags = [];
+        $matchingIds = [];
         if (CModule::IncludeModule('iblock')) {
             $rsTags = CIBlockElement::GetList([], ["IBLOCK_ID" => $arParams["IBLOCK_ID"], "ACTIVE" => "Y"], false, false, ["ID", "TAGS"]);
             while ($eTag = $rsTags->GetNext()) {
-                foreach (explode(",", $eTag["TAGS"]) as $t) {
-                    $t = trim($t);
+                $eTags = array_map('trim', explode(",", $eTag["TAGS"]));
+                foreach ($eTags as $t) {
                     if ($t !== "") $blogTags[$t] = ($blogTags[$t] ?? 0) + 1;
+                }
+                if ($currentTag !== "" && in_array($currentTag, $eTags, true)) {
+                    $matchingIds[] = (int)$eTag["ID"];
                 }
             }
         }
         arsort($blogTags);
-        $currentTag = (string)($_GET["tag"] ?? "");
         ?>
         <?php if ($blogTags): ?>
         <div class="tags" style="margin-bottom: 36px;">
@@ -51,7 +55,7 @@ $this->setFrameMode(true);
         <?php
         $GLOBALS["arrBlogFilter"] = [];
         if ($currentTag !== "") {
-            $GLOBALS["arrBlogFilter"]["%TAGS"] = $currentTag;
+            $GLOBALS["arrBlogFilter"]["ID"] = $matchingIds ?: [0];
         }
         $APPLICATION->IncludeComponent(
             "bitrix:news.list",
