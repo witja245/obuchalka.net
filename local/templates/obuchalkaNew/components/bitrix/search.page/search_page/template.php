@@ -30,14 +30,20 @@ $navResult = isset($arResult['NAV_RESULT']) ? $arResult['NAV_RESULT'] : null;
 <?php endif; ?>
 
 <?php if ($navResult && $navResult->NavPageCount > 1): ?>
+<?php
+    $params = [];
+    if ($query !== '') $params['q'] = $query;
+    if (!empty($_GET['where'])) $params['where'] = $_GET['where'];
+    $qs = http_build_query($params);
+    $sep = $qs !== '' ? '&' : '';
+?>
 <div class="pagination">
-    <?php $navQuery = $navResult->NavQueryString !== "" ? $navResult->NavQueryString . "&amp;" : ""; ?>
     <?php if ($navResult->NavPageNomer > 1): ?>
-        <a class="btn btn--ghost" href="<?= $navResult->sUrlPath ?>?<?= $navQuery ?>PAGEN_<?= $navResult->NavNum ?>=<?= $navResult->NavPageNomer - 1 ?>">← Назад</a>
+        <a class="btn btn--ghost" href="/search/?<?= $qs ?><?= $sep ?>PAGEN_<?= $navResult->NavNum ?>=<?= $navResult->NavPageNomer - 1 ?>">← Назад</a>
     <?php endif; ?>
     <span class="pagination__pages"><?= (int)$navResult->NavPageNomer ?> из <?= (int)$navResult->NavPageCount ?></span>
     <?php if ($navResult->NavPageNomer < $navResult->NavPageCount): ?>
-        <a class="btn btn--primary" href="<?= $navResult->sUrlPath ?>?<?= $navQuery ?>PAGEN_<?= $navResult->NavNum ?>=<?= $navResult->NavPageNomer + 1 ?>">Вперёд →</a>
+        <a class="btn btn--primary" href="/search/?<?= $qs ?><?= $sep ?>PAGEN_<?= $navResult->NavNum ?>=<?= $navResult->NavPageNomer + 1 ?>">Вперёд →</a>
     <?php endif; ?>
 </div>
 <?php endif; ?>
