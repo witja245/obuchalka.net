@@ -33,6 +33,7 @@ $this->setFrameMode(true);
         </article>
     <?php endforeach; ?>
 </div>
+<!-- DEBUG NavPageCount=<?= (int)($arResult["NavPageCount"] ?? 0) ?> NavPageNomer=<?= (int)($arResult["NavPageNomer"] ?? 0) ?> NAV_STRING_len=<?= strlen((string)($arResult["NAV_STRING"] ?? '')) ?> -->
 <?php if ($arResult["NavPageCount"] > 1): ?>
 <div class="pagination">
     <?php
