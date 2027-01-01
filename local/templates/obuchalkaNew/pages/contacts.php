@@ -50,7 +50,7 @@ $contactCardsIblockId = function_exists('obuchalka_get_iblock_id') ? obuchalka_g
                     "modern",
                     array(
                         "EMAIL_TO" => "witja245@yandex.ru",
-                        "EVENT_MESSAGE_ID" => array(0 => "7"),
+                        "EVENT_NAME" => "FEEDBACK_FORM",
                         "OK_TEXT" => "Спасибо, сообщение получено. Отвечу на указанный e-mail.",
                         "REQUIRED_FIELDS" => array(0 => "NAME", 1 => "EMAIL", 2 => "MESSAGE"),
                         "USE_CAPTCHA" => "N",
